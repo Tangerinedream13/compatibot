@@ -108,9 +108,16 @@ npm run lint --prefix client
 
 ### Deploy the frontend on Railway
 
-The live site at **https://compatibot-web-production.up.railway.app/** is built from `client/`, using the Dockerfile there to build the app and serve it with nginx.
+The live site at **https://compatibot-web-production.up.railway.app/** deploys automatically on every push to `main`. Railway builds `client/` with its Dockerfile and serves the app with nginx. This deploys the standalone prototype only; the API and PostgreSQL are not included.
 
-To set up your own: create a Railway service with `client/` as its root directory. Railway provides `PORT` automatically (the image falls back to `8080`). This deploys the standalone prototype only; the API and PostgreSQL are not included. Connect the GitHub repository to the service for automatic deployments.
+To set up your own: create a Railway service, connect this GitHub repository, and set the service's **Root Directory** to `/client` and its branch to `main`. Railway provides `PORT` automatically (the image falls back to `8080`).
+
+To deploy by hand from your machine instead, use the Railway CLI from `client/`. The `--path-as-root` flag matters; without it the CLI uploads the whole repository and the build fails.
+
+```bash
+cd client
+railway up . --path-as-root --ci
+```
 
 To try the production image locally:
 
