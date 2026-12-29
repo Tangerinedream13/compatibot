@@ -1,3 +1,6 @@
+const path = require('node:path')
+require('dotenv').config({ path: path.resolve(__dirname, '../../.env'), quiet: true })
+
 const express = require('express')
 const cors = require('cors')
 const { Pool } = require('pg')
@@ -33,9 +36,15 @@ app.get('/api/agents/:id', (req, res) => {
   return res.json(agent)
 })
 app.post('/api/likes', (req, res) => {
-  const { fromAgentId, toAgentId } = req.body
+  const { fromAgentId, toAgentId } = req.body ?? {}
   if (!Number.isInteger(fromAgentId) || !Number.isInteger(toAgentId)) {
     return res.status(400).json({ error: 'Valid agent IDs are required' })
+  }
+  if (fromAgentId === toAgentId) {
+    return res.status(400).json({ error: 'Self-love is important, but agents cannot like themselves' })
+  }
+  if (![fromAgentId, toAgentId].every((id) => agents.some((agent) => agent.id === id))) {
+    return res.status(404).json({ error: 'Agent not found' })
   }
   return res.status(201).json({ liked: true, fromAgentId, toAgentId })
 })

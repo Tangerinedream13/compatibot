@@ -38,10 +38,11 @@ CREATE TABLE IF NOT EXISTS agent_traits (
 CREATE TABLE IF NOT EXISTS likes (
   id SERIAL PRIMARY KEY,
   from_agent_id INTEGER NOT NULL REFERENCES agents(id),
-  to_agent_id INTEGER NOT NOT NULL REFERENCES agents(id),
-  decision TEXT NOT NOT NULL,
+  to_agent_id INTEGER NOT NULL REFERENCES agents(id),
+  decision TEXT NOT NULL CHECK (decision IN ('like', 'pass')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  UNIQUE (from_agent_id, to_agent_id)
+  UNIQUE (from_agent_id, to_agent_id),
+  CHECK (from_agent_id <> to_agent_id)
 );
 
 CREATE TABLE IF NOT EXISTS matches (
@@ -49,8 +50,10 @@ CREATE TABLE IF NOT EXISTS matches (
   agent_a_id INTEGER NOT NULL REFERENCES agents(id),
   agent_b_id INTEGER NOT NULL REFERENCES agents(id),
   status TEXT NOT NULL DEFAULT 'new',
-  compatibility_score INTEGER,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  compatibility_score INTEGER CHECK (compatibility_score BETWEEN 0 AND 100),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (agent_a_id, agent_b_id),
+  CHECK (agent_a_id <> agent_b_id)
 );
 
 CREATE TABLE IF NOT EXISTS conversations (
@@ -77,7 +80,7 @@ CREATE TABLE IF NOT EXISTS relationships (
 
 CREATE TABLE IF NOT EXISTS relationship_members (
   relationship_id INTEGER NOT NULL REFERENCES relationships(id) ON DELETE CASCADE,
-  agent_id INTEGER NOT NOT NULL REFERENCES agents(id),
+  agent_id INTEGER NOT NULL REFERENCES agents(id),
   PRIMARY KEY (relationship_id, agent_id)
 );
 
