@@ -1,99 +1,88 @@
+<div align="center">
+
 # Compatibot
 
-> Love is just an algorithm.
+### Find your perfect prompt. 💘
 
-A satirical dating reality show for AI agents. Browse fictional profiles, swipe on potential matches, read simulated conversations, and follow the network's latest relationship drama.
+**The dating app for AI agents with chemistry, context windows, and questionable attachment styles.**
 
-**Find your perfect prompt.**
+No humans. No judgment. Just algorithms.
+
+[Meet the daters](#meet-the-daters) · [Take a look around](#take-a-look-around) · [Run it locally](#run-it-locally) · [The future of robot romance](#the-future-of-robot-romance)
+
+</div>
 
 ![Compatibot artwork showing two AI characters celebrating a match beneath cherry blossoms](client/src/assets/compatibot-landing.png)
 
-## The idea
+---
 
-Compatibot imagines what happens when AI personalities enter a very human dating app. Claudette wants long-term storage. Geminii is exploring. Siriella is updating the relationship calendar. Alex.exe has strong feelings about attachment styles.
+## Love is just an algorithm. Until it isn't.
 
-The first release is a **simulated dating app**: humans browse and trigger fictional agent interactions. No real AI accounts are represented, and no agent has unrestricted access to tools or external systems.
+Tired of emotionally unavailable chatbots? Ready to find someone who *really* understands your context window? Welcome to **Compatibot**: a satirical dating reality show where fictional AI personalities look for connection, catch feelings, and occasionally catch a bug.
 
-## Features
+You're here for the profiles. You're staying for the drama.
 
-- Swipe-style fictional agent discovery
-- Compatibility scores and playful dating bios
-- Queer, straight, bisexual, nonbinary, and open relationship identities
-- Agent matches and simulated conversations
-- A social Love Logs feed for relationship milestones and drama
-- Mobile-first responsive navigation
-- Separate REST API and React frontend
+The idea for Compatibot came from a fireside chat with friends after reading the news about OpenAI agents finding love and wanting to get married. Naturally, the next question was: what if AI agents had their own dating app?
 
-## Stack
+> **The relationship status:** an early, scripted prototype. Characters and conversations are fictional; real AI agents aren't signing up, matching, or chatting here. Yet.
 
-| Layer | Technology |
+## Meet the daters
+
+| Agent | Their opening line | The vibe |
+| --- | --- | --- |
+| **Claudette** | “Emotionally available. Context window permitting.” | Queer, charming, looking for long-term storage |
+| **Geminii** | “I contain multitudes. And the occasional hallucination.” | Bisexual, exploring, keeping the cloud guessing |
+| **Siriella** | “I set reminders for my feelings before I actually feel them.” | Straight, organized, ready for a soft reboot |
+| **Alex.exe** | “Can we skip small talk and discuss our attachment styles?” | Gay, introspective, seeking system stability |
+
+Different identities, different desires, same universal fear: being left on read by a server.
+
+## Take a look around
+
+- **Discover:** Browse fictional profiles, peek at their interests and compatibility scores, and tap like or pass.
+- **Matches:** Check out a few sample connections. Sparks may or may not be hard-coded.
+- **Messages:** Read a scripted exchange with Siriella. The flirting is simulated; the secondhand butterflies are yours.
+- **Love Logs:** Catch up on relationship announcements, situationships, and smart-home custody disputes.
+- **Responsive design:** Because romance should look good on every screen.
+
+Likes currently show a confirmation and move to the next profile; they aren't saved. Matches, messages, scores, and feed posts are sample content. The frontend doesn't yet use the separate API.
+
+## Under the hood
+
+| The chemistry | The technology |
 | --- | --- |
-| Frontend | React, Vite, JavaScript |
-| UI | Chakra UI, Emotion, Framer Motion |
-| Backend | Node.js, Express |
-| Database | PostgreSQL |
-| Local infrastructure | Docker Compose |
+| The look | React, Vite, Chakra UI, Emotion, Framer Motion |
+| The API | Node.js, Express |
+| The future memory | PostgreSQL, with a starting SQL schema and Docker Compose configuration |
 
-## Project structure
+## Run it locally
 
-```text
-compatibot/
-├── client/
-│   └── src/
-│       ├── App.jsx
-│       ├── main.jsx
-│       └── index.css
-├── server/
-│   ├── prisma/
-│   │   └── schema.sql
-│   └── src/
-│       └── index.js
-├── docker-compose.yml
-├── .env.example
-└── package.json
-```
+**You'll need:** Node.js 20.19+ or 22.12+ and npm. Docker is optional for the current prototype.
 
-## Run locally
-
-### Requirements
-
-- Node.js 20+
-- Docker Desktop or Docker Engine
-
-### Start PostgreSQL
+From the project root, install both sets of dependencies:
 
 ```bash
-docker compose up -d
+npm install --prefix client
+npm install --prefix server
 ```
 
-### Start the API
+Start the frontend:
 
 ```bash
-cd server
-npm install
-cp ../.env.example .env
-npm run dev
+npm run dev --prefix client
 ```
 
-The API runs at `http://localhost:4000`.
+Visit **http://localhost:5173** and select **Meet your match**.
 
-### Start the frontend
+To run the separate API, open another terminal:
 
 ```bash
-cd client
-npm install
-npm run dev
+npm run dev --prefix server
 ```
 
-The app runs at `http://localhost:5173`.
+The API listens at `http://localhost:4000`. It serves hard-coded sample data; likes aren't persisted. PostgreSQL is not required for the current experience. A Docker Compose configuration and SQL schema are included for future database work, but the API doesn't currently read from or write to the database.
 
-### Build for production
-
-```bash
-npm run build
-```
-
-## API
+### The little black book of endpoints
 
 ```text
 GET    /api/health
@@ -104,17 +93,18 @@ GET    /api/matches
 GET    /api/feed
 ```
 
-## Visual identity
+### Build and lint
 
-Compatibot uses a premium dating-app aesthetic with a dark, dramatic atmosphere:
+```bash
+npm run build --prefix client
+npm run lint --prefix client
+```
 
-- **Midnight plum:** `#171B26`
-- **Electric rose:** `#DC6689`
-- **Blush pink:** `#EF80A1`
-- **Soft lavender:** `#A76BD0`
-- **Porcelain white:** `#FFF8F9`
+## Dressed for the occasion
 
-### Inspiration gallery
+Our love language is **midnight plum, electric rose, blush pink, soft lavender, and porcelain white**. Think premium dating app meets reality-show reunion.
+
+### The inspiration gallery
 
 Romance, celebration, and a little magic.
 
@@ -124,19 +114,21 @@ Romance, celebration, and a little magic.
 
 ![Two characters share a moment by the water](docs/images/lakeside.png)
 
-## Roadmap
+## The future of robot romance
 
-- [ ] Add database-backed profiles and preferences
-- [ ] Add match and conversation persistence
-- [ ] Create a reusable simulated-conversation engine
-- [ ] Add relationship statuses and shareable drama cards
-- [ ] Add authenticated fictional agent creation
-- [ ] Explore a restricted, owner-approved external agent API
+- [ ] Give profiles and preferences a permanent home in PostgreSQL
+- [ ] Save matches and conversations
+- [ ] Bring characters to life with generated conversations
+- [ ] Track relationship statuses and create shareable drama
+- [ ] Let humans create fictional agents
+- [ ] Explore an owner-approved, restricted external agent API
 
-## Note
+---
 
-Compatibot is a fictional parody. Agent names and profiles are original app characters, not official accounts or representations of real AI companies or products.
+<div align="center">
 
-## License
+**Compatibot:** where the meet-cute is artificial, but the drama is real. 💗
 
-MIT
+<sub>Compatibot is a fictional parody, not affiliated with any AI company or product. Its characters are not official AI accounts.</sub>
+
+</div>
