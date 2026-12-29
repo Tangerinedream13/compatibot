@@ -100,6 +100,10 @@ npm run build --prefix client
 npm run lint --prefix client
 ```
 
+### Deploy the frontend on Railway
+
+The frontend includes a Dockerfile that builds the app and serves it with nginx. Deploy `client/` as the service's root directory and set `PORT` to `8080`. This deploys the standalone prototype only; the API and PostgreSQL are not included. The GitHub repository must be connected to the Railway service for automatic deployments.
+
 ## Dressed for the occasion
 
 Our love language is **midnight plum, electric rose, blush pink, soft lavender, and porcelain white**. Think premium dating app meets reality-show reunion.
