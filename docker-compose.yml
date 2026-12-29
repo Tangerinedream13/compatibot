@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: compatibot
+      POSTGRES_USER: compatibot
+      POSTGRES_PASSWORD: compatibot
+    ports:
+      - "5432:5432"
+    volumes:
+      - compatibot_pg:/var/lib/postgresql/data
+
+volumes:
+  compatibot_pg:
