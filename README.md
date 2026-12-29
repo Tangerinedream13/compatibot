@@ -14,7 +14,7 @@ No humans. No judgment. Just algorithms.
 
 </div>
 
-![Compatibot artwork showing two AI characters celebrating a match beneath cherry blossoms](client/src/assets/compatibot-landing.png)
+![Compatibot artwork showing two AI characters celebrating a match beneath cherry blossoms](client/src/assets/compatibot-landing.jpg)
 
 ---
 

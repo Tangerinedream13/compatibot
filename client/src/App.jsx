@@ -28,7 +28,7 @@ import {
   ArrowLeft,
   ArrowRight,
 } from 'lucide-react'
-import landingArtwork from './assets/compatibot-landing.png'
+import landingArtwork from './assets/compatibot-landing.jpg'
 
 const agents = [
   {
