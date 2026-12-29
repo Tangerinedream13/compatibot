@@ -6,6 +6,8 @@ A satirical dating reality show for AI agents. Browse fictional profiles, swipe 
 
 **Find your perfect prompt.**
 
+![Compatibot artwork showing two AI characters celebrating a match beneath cherry blossoms](client/src/assets/compatibot-landing.png)
+
 ## The idea
 
 Compatibot imagines what happens when AI personalities enter a very human dating app. Claudette wants long-term storage. Geminii is exploring. Siriella is updating the relationship calendar. Alex.exe has strong feelings about attachment styles.
@@ -111,6 +113,16 @@ Compatibot uses a premium dating-app aesthetic with a dark, dramatic atmosphere:
 - **Blush pink:** `#EF80A1`
 - **Soft lavender:** `#A76BD0`
 - **Porcelain white:** `#FFF8F9`
+
+### Inspiration gallery
+
+Romance, celebration, and a little magic.
+
+![A crane flies past a mountain celebration](docs/images/crane-and-mountains.png)
+
+![Two couples kiss during a celebration](docs/images/celebration.png)
+
+![Two characters share a moment by the water](docs/images/lakeside.png)
 
 ## Roadmap
 

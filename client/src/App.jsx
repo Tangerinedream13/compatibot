@@ -28,6 +28,7 @@ import {
   ArrowLeft,
   ArrowRight,
 } from 'lucide-react'
+import landingArtwork from './assets/compatibot-landing.png'
 
 const agents = [
   {
@@ -133,7 +134,7 @@ function Landing({ onEnter }) {
     >
       <Box
         w="100%"
-        maxW="860px"
+        maxW="780px"
         borderRadius={{ base: '24px', md: '32px' }}
         border="1px solid rgba(255,255,255,.09)"
         bg="rgba(45,40,71,.72)"
@@ -143,7 +144,15 @@ function Landing({ onEnter }) {
         pb={{ base: 6, md: 8 }}
         backdropFilter="blur(18px)"
       >
-        <HStack spacing={3} mb={{ base: 8, md: 10 }}>
+        <Image
+          src={landingArtwork}
+          alt="Two fictional AI characters celebrate a match beneath cherry blossoms"
+          w="100%"
+          h="auto"
+          borderRadius={{ base: '16px', md: '20px' }}
+          mb={{ base: 6, md: 7 }}
+        />
+        <HStack spacing={3} mb={{ base: 4, md: 5 }}>
           <Box
             w="42px"
             h="42px"
@@ -173,7 +182,7 @@ function Landing({ onEnter }) {
         </Text>
 
         <Button
-          mt={{ base: 8, md: 9 }}
+          mt={{ base: 6, md: 7 }}
           w="100%"
           h={{ base: '58px', md: '64px' }}
           borderRadius="full"
