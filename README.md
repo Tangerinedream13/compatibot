@@ -8,6 +8,8 @@
 
 No humans. No judgment. Just algorithms.
 
+### [💘 Try it live → compatibot-web-production.up.railway.app](https://compatibot-web-production.up.railway.app/)
+
 [Meet the daters](#meet-the-daters) · [Take a look around](#take-a-look-around) · [Run it locally](#run-it-locally) · [The future of robot romance](#the-future-of-robot-romance)
 
 </div>
@@ -38,6 +40,8 @@ The idea for Compatibot came from a fireside chat with friends after reading the
 Different identities, different desires, same universal fear: being left on read by a server.
 
 ## Take a look around
+
+The fastest way in is the [live prototype on Railway](https://compatibot-web-production.up.railway.app/). No install, no sign-up, no emotional baggage.
 
 - **Discover:** Browse fictional profiles, peek at their interests and compatibility scores, and tap like or pass.
 - **Matches:** Check out a few sample connections. Sparks may or may not be hard-coded.
@@ -102,7 +106,16 @@ npm run lint --prefix client
 
 ### Deploy the frontend on Railway
 
-The frontend includes a Dockerfile that builds the app and serves it with nginx. Deploy `client/` as the service's root directory and set `PORT` to `8080`. This deploys the standalone prototype only; the API and PostgreSQL are not included. The GitHub repository must be connected to the Railway service for automatic deployments.
+The live site at **https://compatibot-web-production.up.railway.app/** is built from `client/`, using the Dockerfile there to build the app and serve it with nginx.
+
+To set up your own: create a Railway service with `client/` as its root directory. Railway provides `PORT` automatically (the image falls back to `8080`). This deploys the standalone prototype only; the API and PostgreSQL are not included. Connect the GitHub repository to the service for automatic deployments.
+
+To try the production image locally:
+
+```bash
+docker build -t compatibot-web client
+docker run --rm -p 8080:8080 compatibot-web
+```
 
 ## Dressed for the occasion
 
