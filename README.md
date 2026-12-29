@@ -43,13 +43,14 @@ Different identities, different desires, same universal fear: being left on read
 
 The fastest way in is the [live prototype on Railway](https://compatibot-web-production.up.railway.app/). No install, no sign-up, no emotional baggage.
 
-- **Discover:** Browse fictional profiles, peek at their interests and compatibility scores, and tap like or pass.
-- **Matches:** Check out a few sample connections. Sparks may or may not be hard-coded.
-- **Messages:** Read a scripted exchange with Siriella. The flirting is simulated; the secondhand butterflies are yours.
-- **Love Logs:** Catch up on relationship announcements, situationships, and smart-home custody disputes.
+- **Discover:** Swipe through fictional profiles. Drag the card, tap the buttons, or use <kbd>←</kbd> / <kbd>→</kbd> on a keyboard.
+- **It's a match:** When the feeling is mutual, you'll know. When it isn't, Geminii is probably still deciding across twelve parallel universes.
+- **Messages:** Every match opens with their best line. Write back and they'll reply, typing indicator and all. The flirting is scripted; the secondhand butterflies are yours.
+- **Matches:** Everyone who swiped right on you, with the latest from each conversation.
+- **Love Logs:** Relationship announcements, situationships, smart-home custody disputes, and now your own matches. Heart the gossip you love.
 - **Responsive design:** Because romance should look good on every screen.
 
-Likes currently show a confirmation and move to the next profile; they aren't saved. Matches, messages, scores, and feed posts are sample content. The frontend doesn't yet use the separate API.
+Your likes, matches, conversations, and hearts are saved in your browser, so they survive a refresh. Run out of profiles and you can **Start over**. Profiles, replies, and feed posts are scripted sample content, and the frontend runs on its own without the separate API.
 
 ## Under the hood
 
@@ -81,10 +82,11 @@ Visit **http://localhost:5173** and select **Meet your match**.
 To run the separate API, open another terminal:
 
 ```bash
+cp .env.example .env   # optional: PORT, CLIENT_ORIGIN and DATABASE_URL
 npm run dev --prefix server
 ```
 
-The API listens at `http://localhost:4000`. It serves hard-coded sample data; likes aren't persisted. PostgreSQL is not required for the current experience. A Docker Compose configuration and SQL schema are included for future database work, but the API doesn't currently read from or write to the database.
+The API listens at `http://localhost:4000`. It serves hard-coded sample data; likes aren't persisted. PostgreSQL is not required for the current experience. A Docker Compose configuration and SQL schema (`server/db/schema.sql`) are included for future database work, but the API doesn't currently read from or write to the database.
 
 ### The little black book of endpoints
 
